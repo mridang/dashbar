@@ -94,6 +94,11 @@ public class ExtensionData implements Parcelable {
     public static final int MAX_EXPANDED_TITLE_LENGTH = 100;
 
     /**
+     * The maximum length for {@link #expandedBody(String)}. Enforced by {@link #clean()}.
+     */
+    public static final int MAX_EXPANDED_BODY_LENGTH = 500;
+
+    /**
      * The maximum length for {@link #contentDescription(String)}. Enforced by {@link #clean()}.
      */
     public static final int MAX_CONTENT_DESCRIPTION_LENGTH = 32 +
