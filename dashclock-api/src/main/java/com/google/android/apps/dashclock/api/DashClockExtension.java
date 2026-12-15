@@ -162,26 +162,19 @@ public abstract class DashClockExtension extends Service {
     public static final int UPDATE_REASON_CONTENT_CHANGED = 4;
 
     /**
-     * Indicates that {@link #onUpdateData(int)} was triggered because the device screen turned on
-     * and the extension has called
-     * {@link #setUpdateWhenScreenOn(boolean) setUpdateWhenScreenOn(true)}.
-     */
-    public static final int UPDATE_REASON_SCREEN_ON = 5;
-
-    /**
      * Indicates that {@link #onUpdateData(int)} was triggered because the user explicitly requested
      * that the extension be updated.
      *
      * @since Protocol Version 2 (API r2.x)
      */
-    public static final int UPDATE_REASON_MANUAL = 6;
+    public static final int UPDATE_REASON_MANUAL = 7;
 
     /**
      * The {@link Intent} action representing a DashClock extension. This service should
      * declare an <code>&lt;intent-filter&gt;</code> for this action in order to register with
      * DashClock.
      */
-    public static final String ACTION_EXTENSION = "com.google.android.apps.dashclock.Extension";
+    public static final String ACTION_EXTENSION = "com.google.android.apps.dashclock.api.Extension";
 
     /**
      * Boolean extra that will be set to true when DashClock starts extension settings activities.
@@ -349,7 +342,7 @@ public abstract class DashClockExtension extends Service {
      * @param data The data to show, or <code>null</code> if existing data should be cleared (hiding
      *             the extension from view).
      */
-    protected final void publishUpdate(ExtensionData data) {
+    protected final void publishExtensionUpdate(ExtensionData data) {
         try {
             mHost.publishUpdate(data);
         } catch (RemoteException e) {
@@ -398,7 +391,7 @@ public abstract class DashClockExtension extends Service {
      * @param updateWhenScreenOn Whether or not a call to {@link #onUpdateData(int)} method when
      *                           the screen turns on.
      */
-    protected final void setUpdateWhenScreenOn(boolean updateWhenScreenOn) {
+    protected final void setUpdateWhenScreenOn(int updateWhenScreenOn) {
         try {
             mHost.setUpdateWhenScreenOn(updateWhenScreenOn);
         } catch (RemoteException e) {

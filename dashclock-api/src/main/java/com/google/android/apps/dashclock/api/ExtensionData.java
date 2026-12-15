@@ -86,17 +86,12 @@ public class ExtensionData implements Parcelable {
     /**
      * The maximum length for {@link #status(String)}. Enforced by {@link #clean()}.
      */
-    public static final int MAX_STATUS_LENGTH = 32;
+    public static final int MAX_STATUS_LENGTH = 64;
 
     /**
      * The maximum length for {@link #expandedTitle(String)}. Enforced by {@link #clean()}.
      */
     public static final int MAX_EXPANDED_TITLE_LENGTH = 100;
-
-    /**
-     * The maximum length for {@link #expandedBody(String)}. Enforced by {@link #clean()}.
-     */
-    public static final int MAX_EXPANDED_BODY_LENGTH = 1000;
 
     /**
      * The maximum length for {@link #contentDescription(String)}. Enforced by {@link #clean()}.
@@ -160,7 +155,7 @@ public class ExtensionData implements Parcelable {
      *
      * @since Protocol Version 2 (API r2.x)
      */
-    public Uri iconUri() {
+    public String iconUri() {
         return mIconUri;
     }
 
@@ -193,7 +188,7 @@ public class ExtensionData implements Parcelable {
      * single newline, DashClock may break it up over two lines and use a smaller font. This should
      * be avoided where possible in favor of an {@link #expandedTitle(String)}. Default null.
      */
-    public ExtensionData status(String status) {
+    public ExtensionData status(CharSequence status) {
         mStatus = status;
         return this;
     }
@@ -254,15 +249,6 @@ public class ExtensionData implements Parcelable {
     }
 
     /**
-     * Returns the content description for this data, used for accessibility purposes.
-     *
-     * @since Protocol Version 2 (API r2.x)
-     */
-    public String contentDescription() {
-        return mContentDescription;
-    }
-
-    /**
      * Sets the content description for this data. This content description will replace the
      * {@link #status()}, {@link #expandedTitle()} and {@link #expandedBody()} for accessibility
      * purposes.
@@ -278,7 +264,7 @@ public class ExtensionData implements Parcelable {
     /**
      * Serializes the contents of this object to JSON.
      */
-    public JSONObject serialize() throws JSONException {
+    public String serializeToString() throws JSONException {
         JSONObject data = new JSONObject();
         data.put(KEY_VISIBLE, mVisible);
         data.put(KEY_ICON, mIcon);
